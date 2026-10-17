@@ -94,7 +94,7 @@ cat results/runs/compare/compare_summary.txt
 
 ### 4.1 학습 추이
 
-![모델별 val 지표 곡선](../results/runs/compare/01_metrics_curve.png)
+![모델별 val 지표 곡선](../../results/runs/compare/01_metrics_curve.png)
 
 - **n 모델**(v8n, 11n, 26n)은 10~20 epoch에 mAP50이 0.99에 도달하고, mAP50-95는 epoch 30 이후 0.9 이상에서 천천히 오릅니다.
 - **s 모델**은 사전학습 head 덕분에 epoch 1 점수가 높지만(mAP50-95 ≈ 0.47), warmup으로 lr이 오르는 epoch 2~5에 **0 근처까지 무너졌다가** 회복합니다.
@@ -102,23 +102,23 @@ cat results/runs/compare/compare_summary.txt
   - YOLOv8s 1차는 회복 직전에 patience 20을 넘겨 epoch 21에 조기 종료됐습니다(점).
 - YOLO26n은 가장 빨리 수렴해서 best epoch 45, 65 epoch에 조기 종료됐습니다.
 
-![학습 속도 비교](../results/runs/compare/06_training_speed.png)
+![학습 속도 비교](../../results/runs/compare/06_training_speed.png)
 
 ### 4.2 test 성능과 속도/크기
 
-![test 지표 비교](../results/runs/compare/02_test_metrics.png)
+![test 지표 비교](../../results/runs/compare/02_test_metrics.png)
 
-![속도·크기 대비 정확도](../results/runs/compare/03_speed_size_vs_accuracy.png)
+![속도·크기 대비 정확도](../../results/runs/compare/03_speed_size_vs_accuracy.png)
 
 - 왼쪽 위(빠르고 정확)에 n 모델 3개가 몰려 있습니다. s 모델은 2배 느리면서 정확도는 같거나 낮습니다.
 - 이 데이터 규모(87장)에서는 **s 모델을 쓸 이유가 없습니다.**
 
-![클래스별 mAP50-95](../results/runs/compare/04_per_class_mAP.png)
+![클래스별 mAP50-95](../../results/runs/compare/04_per_class_mAP.png)
 
 - dummy는 크기·모양이 거의 일정해서 모든 정상 모델이 0.96 이상입니다. 차이는 **car(크기·위치가 다양)**에서 납니다. 26n이 car 0.970으로 가장 높습니다.
 - v8s 1차는 dummy를 하나도 검출하지 못했습니다(0.122).
 
-![F1-Confidence 비교](../results/runs/compare/05_f1_confidence.png)
+![F1-Confidence 비교](../../results/runs/compare/05_f1_confidence.png)
 
 - 정상 모델은 conf 0.05~0.75 구간에서 F1 0.96 이상을 유지하고, 0.8~0.9 부근에서 최고점(0.997~1.000)을 찍은 뒤 떨어집니다. 11s가 가장 먼저(≈0.8), 11n이 가장 늦게(≈0.95) 떨어집니다.
 
@@ -130,31 +130,31 @@ cat results/runs/compare/compare_summary.txt
 
 ### 5.1 학습 추이
 
-![YOLO26n 지표 곡선](../results/runs/car_dummy_26n/stats/01_metrics_curve.png)
+![YOLO26n 지표 곡선](../../results/runs/car_dummy_26n/stats/01_metrics_curve.png)
 
-![YOLO26n loss 곡선](../results/runs/car_dummy_26n/stats/02_loss_curve.png)
+![YOLO26n loss 곡선](../../results/runs/car_dummy_26n/stats/02_loss_curve.png)
 
 - train/val loss가 함께 내려가고 간격이 벌어지지 않아 **과적합 징후는 없습니다.**
 - epoch 2에 box_loss가 튀는 것은 warmup으로 lr이 오르는 구간이며, n 모델이라 발산 없이 바로 회복합니다.
 - best epoch 45 이후 20 epoch 동안 개선이 없어 65에서 조기 종료됐습니다(이미 수렴한 뒤의 정상 종료).
 - YOLO26은 v8/11과 달리 dfl_loss 대신 l1_loss를 씁니다.
 
-![YOLO26n lr과 epoch 시간](../results/runs/car_dummy_26n/stats/03_lr_time.png)
+![YOLO26n lr과 epoch 시간](../../results/runs/car_dummy_26n/stats/03_lr_time.png)
 
 - `optimizer=auto` → AdamW가 선택돼 lr이 warmup 3 epoch 동안 0.0016까지 오른 뒤 선형 감소합니다.
 - epoch당 약 0.9초, 첫 epoch만 초기화 때문에 2.9초입니다.
 
 ### 5.2 성능 통계
 
-![YOLO26n 클래스별 성능](../results/runs/car_dummy_26n/stats/04_per_class_metrics.png)
+![YOLO26n 클래스별 성능](../../results/runs/car_dummy_26n/stats/04_per_class_metrics.png)
 
-![YOLO26n confusion matrix](../results/runs/car_dummy_26n/stats/05_confusion_matrix.png)
+![YOLO26n confusion matrix](../../results/runs/car_dummy_26n/stats/05_confusion_matrix.png)
 
 - val(50박스), test(24박스) 모두 **대각 행렬** — 오분류·오탐·미탐 0건입니다.
 
-![YOLO26n F1-Confidence](../results/runs/car_dummy_26n/stats/07_f1_confidence.png)
+![YOLO26n F1-Confidence](../../results/runs/car_dummy_26n/stats/07_f1_confidence.png)
 
-![YOLO26n confidence 분석](../results/runs/car_dummy_26n/stats/08_confidence_analysis.png)
+![YOLO26n confidence 분석](../../results/runs/car_dummy_26n/stats/08_confidence_analysis.png)
 
 - 모든 예측이 conf 0.75 이상에 몰려 있고 오탐(주황)은 없습니다.
 - threshold를 0.85까지 올려도 탐지율 100%가 유지되고, 0.9를 넘으면 급격히 떨어집니다.
@@ -162,7 +162,7 @@ cat results/runs/compare/compare_summary.txt
 
 ### 5.3 데이터 통계
 
-![라벨 박스 통계](../results/runs/car_dummy_26n/stats/06_label_box_stats.png)
+![라벨 박스 통계](../../results/runs/car_dummy_26n/stats/06_label_box_stats.png)
 
 - 클래스별 박스 수는 train 87 / valid 25 / test 12로 균형입니다.
 - dummy는 박스 크기와 위치가 몇 군데에 몰려 있습니다(고정 위치 촬영). 다른 위치·거리의 dummy에는 일반화가 약할 수 있으니, 실제 환경에서 오탐·미탐이 보이면 해당 장면을 추가로 수집하세요.
@@ -171,7 +171,7 @@ cat results/runs/compare/compare_summary.txt
 
 | val 정답 | val 예측 |
 |---|---|
-| ![](../results/runs/car_dummy_26n/val_batch0_labels.jpg) | ![](../results/runs/car_dummy_26n/val_batch0_pred.jpg) |
+| ![](../../results/runs/car_dummy_26n/val_batch0_labels.jpg) | ![](../../results/runs/car_dummy_26n/val_batch0_pred.jpg) |
 
 트래킹 결과 영상: `results/runs/car_dummy_26n_track/track_test.avi`
 
@@ -179,7 +179,7 @@ cat results/runs/compare/compare_summary.txt
 
 ## 6. 참고: YOLOv8s 발산과 재학습
 
-![YOLOv8s 2차 지표 곡선](../results/runs/car_dummy_v8s/stats/01_metrics_curve.png)
+![YOLOv8s 2차 지표 곡선](../../results/runs/car_dummy_v8s/stats/01_metrics_curve.png)
 
 - 1차(patience 20)에서 epoch 2~19 동안 지표가 0으로 떨어지고(val cls_loss 최대 3164, 일부 NaN), epoch 1의 점수를 넘지 못해 epoch 21에 조기 종료됐습니다.
 - seed가 고정돼 2차(patience 50)도 같은 발산이 재현됐지만, **epoch 22부터 회복**해 test mAP50-95 0.9533까지 올라갔습니다.
