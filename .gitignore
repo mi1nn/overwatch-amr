@@ -299,12 +299,19 @@ graphify*
 .vscode/settings.json
 
 images
+!docs/images
+
 for_yolo
 bags/bags/
 *.mcap
 *.pt
+!models/*.pt
+
 yolo_train/
+
 runs/*_track/
 runs/*_predict/
 runs/*_test/
 !runs/car_dummy*/stats/
+bags/
+models/yolo88/

@@ -34,6 +34,7 @@ from nav2_simple_commander.robot_navigator import TaskResult
 from tf2_ros import Buffer, TransformListener
 from turtlebot4_navigation.turtlebot4_navigator import TurtleBot4Navigator
 from ultralytics import YOLO
+from rokey_pjt.paths import MODELS_DIR
 
 # ================================
 # 설정 상수
@@ -43,7 +44,7 @@ RGB_TOPIC = 'oakd/rgb/image_raw/compressed'            # 아래 3개는 __ns:=/r
 DEPTH_TOPIC = 'oakd/stereo/image_raw/compressedDepth'
 CMD_TOPIC = 'cmd_vel'
 SCAN_TOPIC = 'scan'
-MODEL_PATH = '/home/mu-06/rokey_ws/my_best26n.pt'
+MODEL_PATH = str(MODELS_DIR / 'my_best26n.pt')
 CONF_THRESHOLD = 0.5
 UNDOCK_POSE = ([-0.07968, 1.78908], 178.2)  # 언도킹 직후 map 좌표 (x, y), 방향(deg)
 # nav2 bringup 순서 (lifecycle_manager_navigation 의 node_names 와 동일)

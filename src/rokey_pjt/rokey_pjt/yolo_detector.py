@@ -7,12 +7,13 @@ from sensor_msgs.msg import CompressedImage
 import numpy as np
 import cv2
 from ultralytics import YOLO
+from rokey_pjt.paths import MODELS_DIR
 
 # ================================
 # 설정 상수
 # ================================
 IMAGE_TOPIC = '/robot6/oakd/rgb/image_raw/compressed'
-MODEL_PATH = '/home/hv-06/rokey_ws/my_best26n.pt'
+MODEL_PATH = str(MODELS_DIR / 'my_best26n.pt')
 CONF_THRESHOLD = 0.5
 # ================================
 

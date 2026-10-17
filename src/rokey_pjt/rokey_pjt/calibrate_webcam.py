@@ -13,13 +13,14 @@ import rclpy
 from geometry_msgs.msg import PointStamped, PoseWithCovarianceStamped
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+from rokey_pjt.paths import MODELS_DIR
 
 # ================================
 # 설정 상수 (rc_car_follower 와 공유)
 # ================================
 WEBCAM_INDEX = 2  # 0: 노트북 내장(HP Wide Vision), 2: USB 웹캠
 FRAME_SIZE = (640, 480)
-H_PATH = '/home/mu-06/rokey_ws/webcam_H.npy'
+H_PATH = str(MODELS_DIR / 'webcam_H.npy')
 MIN_POINTS = 4
 CLICKED_TOPIC = '/robot6/clicked_point'  # RViz Publish Point
 AMCL_TOPIC = '/robot6/amcl_pose'         # 로봇을 점 위에 세워 두고 사용

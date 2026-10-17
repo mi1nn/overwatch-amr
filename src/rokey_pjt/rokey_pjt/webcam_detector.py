@@ -24,15 +24,15 @@ from rclpy.node import Node
 from ultralytics import YOLO
 from visualization_msgs.msg import Marker, MarkerArray
 from vision_msgs.msg import Detection3D, Detection3DArray, ObjectHypothesisWithPose
+from rokey_pjt.paths import MODELS_DIR
 
-WS = os.path.expanduser('~/rokey_ws')
 # ================================
 # 기본값 (모두 ROS 파라미터로 덮어쓸 수 있음)
 # ================================
 WEBCAM_INDEX = 2  # calibrate_webcam 과 동일: 0 = 노트북 내장, 2 = USB 웹캠
 FRAME_SIZE = (640, 480)  # 캘리브레이션 때와 같은 해상도여야 H 가 맞음
-H_PATH = os.path.join(WS, 'webcam_H.npy')
-MODEL_PATH = os.path.join(WS, 'yolov8nbest.pt')
+H_PATH = str(MODELS_DIR / 'webcam_H.npy')
+MODEL_PATH = str(MODELS_DIR / 'yolov8nbest.pt')
 CONF_THRESHOLD = 0.8
 MAP_FRAME = 'map'
 HOLD_SEC = 1.0  # 몇 프레임 탐지가 끊겨도 이 시간(초) 동안은 마지막 좌표를 계속 발행 (target_pose 만)
