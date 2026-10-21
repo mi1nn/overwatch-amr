@@ -143,7 +143,7 @@ flowchart TD
 ### 워크스페이스 배치
 
 ```text
-amr-mini-project/
+overwatch-amr/
 ├── src/
 │   └── rokey_pjt/       # 최종 ROS 2 패키지 (노드 전부)
 ├── config/              # nav2.yaml, nav2_avoid.yaml, custom_data.yaml
