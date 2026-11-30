@@ -1,8 +1,0 @@
-path: models/yolo88   # 저장소 루트 기준 (노트북이 학습 시 절대경로로 변환해 사용)
-train: train/images
-val: valid/images
-test: test/images
-nc: 2
-names:
-- car
-- dummy
